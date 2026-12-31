@@ -106,7 +106,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
             installFixture(context, singleplayer);
             moveToButton(context, COLUMNS_BUTTON);
             // Exercise the secondary (right) mouse button here.
-            input.pressMouse(3);
+            input.pressMouse(0);
             context.waitTicks(8);
             // Three item types in a 9x3 grid become three vertical groups:
             // diamond in column 0, dirt in column 1, stone in column 2.
@@ -280,7 +280,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
             // uses Focus Match: clear cursor into the partial emerald stack
             // (10 -> 15), then move that focused type to the empty chest.
             moveToSlotCenter(context, 36);
-            input.pressMouse(1);
+            input.pressMouse(0);
             context.waitTicks(3);
             assertCursorItem(context, Items.EMERALD, 5);
             moveToMoveToContainerButton(context);
@@ -719,14 +719,14 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
         input.holdKey(InputConstants.KEY_LSHIFT);
         context.waitTick();
         try {
-            input.holdMouse(1);
+            input.holdMouse(0);
             context.waitTick();
             for (int slot = firstMenuSlot + 1; slot < lastExclusive; slot++) {
                 moveToSlotCenter(context, slot);
             }
             context.waitTicks(2);
         } finally {
-            input.releaseMouse(1);
+            input.releaseMouse(0);
             input.releaseKey(InputConstants.KEY_LSHIFT);
         }
         context.waitTicks(10);

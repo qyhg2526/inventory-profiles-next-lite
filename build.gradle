@@ -26,7 +26,7 @@ dependencies {
     // Optional Mod Menu integration: compile and run in the dev client so the
     // "Mods -> Inventory Sort Only -> Configure" entry point can be tested.
     // It is not embedded in the release jar; fabric.mod.json only suggests it.
-    implementation "com.terraformersmc:modmenu:21.0.3"
+    implementation "com.terraformersmc:modmenu:20.0.5"
 
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

@@ -30,7 +30,7 @@ public final class SwipeTransfer {
 
     public static boolean mouseClicked(AbstractContainerScreen<?> screen, MouseButtonEvent event) {
         Minecraft client = Minecraft.getInstance();
-        if (event.button() != 1 || !shiftDown(client, event)) {
+        if (event.button() != 0 || !shiftDown(client, event)) {
             return false;
         }
         if (client.player == null || client.gameMode == null || client.gui.screen() != screen) {
@@ -63,7 +63,7 @@ public final class SwipeTransfer {
             return false;
         }
         Minecraft client = Minecraft.getInstance();
-        if (event.button() != 1 || !shiftDown(client, event)
+        if (event.button() != 0 || !shiftDown(client, event)
                 || client.player == null || client.gameMode == null
                 || client.gui.screen() != screen) {
             clear();

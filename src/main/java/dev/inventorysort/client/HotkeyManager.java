@@ -77,7 +77,7 @@ public final class HotkeyManager {
         // Keep physically held keys across a screen transition (for example
         // Alt held before opening the inventory), drop keys that were only
         // synthetic or stale.
-        pressed.removeIf(code -> !InputConstants.isKeyDown(code));
+        pressed.removeIf(code -> !InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), code));
         lastScreen = screen;
     }
 
@@ -138,7 +138,7 @@ public final class HotkeyManager {
             if (!first) {
                 result = result.copy().append(Component.literal(" + "));
             }
-            result = result.copy().append(InputConstants.Type.KEYBOARD.getOrCreate(key).getDisplayName());
+            result = result.copy().append(InputConstants.Type.KEYSYM.getOrCreate(key).getDisplayName());
             first = false;
         }
         return result;
@@ -148,6 +148,6 @@ public final class HotkeyManager {
         if (keyCode <= 0) {
             return Component.translatable("inventorysort.config.unbound");
         }
-        return InputConstants.Type.KEYBOARD.getOrCreate(keyCode).getDisplayName();
+        return InputConstants.Type.KEYSYM.getOrCreate(keyCode).getDisplayName();
     }
 }

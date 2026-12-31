@@ -210,7 +210,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             moveToMoveButton(context, true);
             input.holdKey(InputConstants.KEY_G);
             context.waitTick();
-            input.pressMouse(1);
+            input.pressMouse(0);
             context.waitTicks(6);
             input.releaseKey(InputConstants.KEY_G);
             context.waitTicks(12);
@@ -346,7 +346,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             return new double[]{button.getX() + button.getWidth() / 2.0, button.getY() + button.getHeight() / 2.0};
         });
         moveCursorToScreenPoint(context, center[0], center[1]);
-        input.pressMouse(1);
+        input.pressMouse(0);
         context.waitTicks(3);
     }
 
@@ -364,7 +364,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             throw new AssertionError("button not found: " + wanted);
         });
         moveCursorToScreenPoint(context, center[0], center[1]);
-        input.pressMouse(1);
+        input.pressMouse(0);
         context.waitTicks(3);
     }
 

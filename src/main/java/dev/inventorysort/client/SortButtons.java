@@ -181,7 +181,8 @@ public final class SortButtons {
         List<Placed> buttons = layout(screen);
         // Both standard mouse buttons stay accepted for accessibility, even
         // though upstream IPN itself only handles the left button.
-        if (event.button() != 1 && event.button() != 3) {
+        // 26.2 still uses GLFW numbering: 0 = left, 1 = right.
+        if (event.button() != 0 && event.button() != 1) {
             return false;
         }
         for (Placed button : buttons) {
