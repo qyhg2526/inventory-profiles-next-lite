@@ -20,7 +20,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Make wrapper executable
         run: chmod +x gradlew
-      - name: Build and unit test (currently Minecraft 26.4.1 only)
+      - name: Build and unit test (Minecraft 26.4 branch)
         run: ./gradlew clean test build compileGametestJava --no-daemon
       - name: Upload development jars
         uses: actions/upload-artifact@v4
