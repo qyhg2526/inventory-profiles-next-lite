@@ -5,6 +5,7 @@ import dev.inventorysort.core.KeyChord;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
@@ -70,7 +71,7 @@ public final class ModConfigScreen extends Screen {
                         : HotkeyManager.displayChord(HotkeySettings.chord(action));
                 Button button = Button.builder(label, b -> beginHotkeyCapture(action, b))
                         .bounds(buttonX, y, BINDING_WIDTH, 20)
-                        .tooltip(Component.translatable(action.descriptionKey()))
+                        .tooltip(Tooltip.create(Component.translatable(action.descriptionKey())))
                         .build();
                 if (capturingHotkey == action) {
                     activeCaptureButton = button;
@@ -87,7 +88,7 @@ public final class ModConfigScreen extends Screen {
                         : HotkeyManager.displayModifier(HotkeySettings.modifierCode(binding));
                 Button button = Button.builder(label, b -> beginModifierCapture(binding, b))
                         .bounds(buttonX, y, BINDING_WIDTH, 20)
-                        .tooltip(Component.translatable(binding.translationKey() + ".tooltip"))
+                        .tooltip(Tooltip.create(Component.translatable(binding.translationKey() + ".tooltip")))
                         .build();
                 if (capturingModifier == binding) {
                     activeCaptureButton = button;
@@ -233,8 +234,8 @@ public final class ModConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics) {
-        super.extractRenderState(graphics);
+    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractRenderState(graphics, mouseX, mouseY, partialTicks);
         graphics.centeredText(font, title, width / 2, 11, 0xFFFFFFFF);
         Component hint1 = Component.translatable(page == 0
                 ? "inventorysort.config.hint.hotkeys1" : "inventorysort.config.hint.modifiers1");

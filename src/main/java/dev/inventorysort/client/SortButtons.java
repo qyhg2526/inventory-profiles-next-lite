@@ -7,7 +7,7 @@ import dev.inventorysort.mixin.ContainerScreenAccessor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -155,18 +155,17 @@ public final class SortButtons {
         return clamped;
     }
 
-    public static void render(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen) {
+    public static void render(GuiGraphicsExtractor graphics, AbstractContainerScreen<?> screen,
+                              int mouseX, int mouseY) {
         List<Placed> buttons = layout(screen);
         if (buttons.isEmpty()) {
             return;
         }
-        int mouseX = graphics.mouseX();
-        int mouseY = graphics.mouseY();
         Placed hovered = null;
         for (Placed button : buttons) {
             boolean hover = isInside(button, mouseX, mouseY);
             // Original IPN atlas: 10x10 cell, hover is the blue cell 10 px lower.
-            graphics.blit(GuiPipeline.TEXTURED, IPN_ATLAS, button.x(), button.y(),
+            graphics.blit(RenderPipelines.GUI_TEXTURED, IPN_ATLAS, button.x(), button.y(),
                     (float) button.action().atlasU, hover ? 10.0F : 0.0F,
                     SIZE, SIZE, ATLAS_SIZE, ATLAS_SIZE);
             if (hover) {
@@ -182,7 +181,7 @@ public final class SortButtons {
         List<Placed> buttons = layout(screen);
         // Both standard mouse buttons stay accepted for accessibility, even
         // though upstream IPN itself only handles the left button.
-        if (!event.isLeftMouse() && !event.isRightMouse()) {
+        if (event.button() != 1 && event.button() != 3) {
             return false;
         }
         for (Placed button : buttons) {
@@ -191,7 +190,7 @@ public final class SortButtons {
             }
             Minecraft client = Minecraft.getInstance();
             // IPN plays the vanilla button click on a successful press.
-            client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F));
+            client.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
             if (button.action().sort) {
                 SortingService.sort(client, screen, button.action().sortStyle());
             } else {

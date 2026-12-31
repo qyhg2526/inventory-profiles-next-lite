@@ -22,8 +22,9 @@ public abstract class AbstractContainerScreenMixin {
     // extractRenderState (InventoryScreen, for example), but all of them go
     // through this common extraction method.
     @Inject(method = "extractContents", at = @At("TAIL"))
-    private void inventorysort$render(GuiGraphicsExtractor graphics, CallbackInfo callbackInfo) {
-        SortButtons.render(graphics, (AbstractContainerScreen<?>) (Object) this);
+    private void inventorysort$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks,
+                                      CallbackInfo callbackInfo) {
+        SortButtons.render(graphics, (AbstractContainerScreen<?>) (Object) this, mouseX, mouseY);
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
