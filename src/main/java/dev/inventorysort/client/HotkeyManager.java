@@ -35,14 +35,14 @@ public final class HotkeyManager {
      */
     public static boolean onKey(Minecraft client, int action, int key) {
         if (action == GLFW_RELEASE) {
-            trackScreen(client.gui.screen());
+            trackScreen(client.screen);
             pressed.remove(Integer.valueOf(key));
             return false;
         }
         if (action != GLFW_PRESS) {
             return false;
         }
-        Screen screen = client.gui.screen();
+        Screen screen = client.screen;
         trackScreen(screen);
         if (screen instanceof ModConfigScreen) {
             return false;
@@ -95,7 +95,7 @@ public final class HotkeyManager {
 
     private static void perform(Minecraft client, Screen screen, HotkeyAction hotkey) {
         if (hotkey == HotkeyAction.OPEN_CONFIG_MENU) {
-            client.gui.setScreen(new ModConfigScreen(null));
+            client.setScreen(new ModConfigScreen(null));
             return;
         }
         if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) {

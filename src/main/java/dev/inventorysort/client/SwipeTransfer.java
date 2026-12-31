@@ -33,7 +33,7 @@ public final class SwipeTransfer {
         if (event.button() != 0 || !shiftDown(client, event)) {
             return false;
         }
-        if (client.player == null || client.gameMode == null || client.gui.screen() != screen) {
+        if (client.player == null || client.gameMode == null || client.screen != screen) {
             return false;
         }
         if (screen instanceof CreativeModeInventoryScreen) {
@@ -65,7 +65,7 @@ public final class SwipeTransfer {
         Minecraft client = Minecraft.getInstance();
         if (event.button() != 0 || !shiftDown(client, event)
                 || client.player == null || client.gameMode == null
-                || client.gui.screen() != screen) {
+                || client.screen != screen) {
             clear();
             return false;
         }

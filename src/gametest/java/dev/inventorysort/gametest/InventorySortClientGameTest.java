@@ -161,7 +161,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
 
             // Close the real screen through the same inventory key.
             input.pressKey(options -> options.keyInventory);
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- A real server-opened 9x3 storage container --------------
@@ -441,7 +441,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
             assertCursorEmpty(context);
 
             context.runOnClient(client -> client.player.closeContainer());
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- Sorting on a non-storage screen -------------------------
@@ -467,7 +467,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
             assertHotbarMarker(context);
             assertCursorEmpty(context);
             context.runOnClient(client -> client.player.closeContainer());
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- Creative inventory's survival-inventory tab -------------
@@ -500,7 +500,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
                     4, Items.STONE, 5);
             assertHotbarMarker(context);
             context.runOnClient(client -> client.player.closeContainer());
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
         } finally {
             resetModeToDefault();
@@ -575,7 +575,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
      */
     private static void moveToButton(ClientGameTestContext context, int index) {
         double[] center = context.computeOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof AbstractContainerScreen<?> containerScreen)
                     || screen instanceof CreativeModeInventoryScreen) {
                 throw new AssertionError("expected a player-side container screen, got " + screen);
@@ -599,7 +599,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
      */
     private static void moveToContainerButton(ClientGameTestContext context, int index) {
         double[] center = context.computeOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof ContainerScreen containerScreen)) {
                 throw new AssertionError("expected a ContainerScreen, got " + screen);
             }
@@ -670,7 +670,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
      */
     private static void moveToMoveAllButton(ClientGameTestContext context, boolean toContainer) {
         double[] center = context.computeOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof ContainerScreen containerScreen)) {
                 throw new AssertionError("expected a ContainerScreen, got " + screen);
             }
@@ -689,7 +689,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
     /** Moves the cursor to the center of a menu slot (chest slot ids or player slots 27..62). */
     private static void moveToSlotCenter(ClientGameTestContext context, int menuSlot) {
         double[] center = context.computeOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) {
                 throw new AssertionError("expected a container screen, got " + screen);
             }
@@ -749,7 +749,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
      */
     private static void moveToCreativeButton(ClientGameTestContext context, int index) {
         double[] center = context.computeOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof CreativeModeInventoryScreen creativeScreen)) {
                 throw new AssertionError("expected a CreativeModeInventoryScreen, got " + screen);
             }
@@ -770,7 +770,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
     /** Selects the survival-inventory tab inside the Creative inventory screen. */
     private static void selectCreativeInventoryTab(ClientGameTestContext context) {
         context.runOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof CreativeModeInventoryScreen creativeScreen)) {
                 throw new AssertionError("expected a CreativeModeInventoryScreen, got " + screen);
             }
@@ -859,7 +859,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
 
     private static void assertCursorItem(ClientGameTestContext context, Item item, int count) {
         context.runOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) {
                 throw new AssertionError("expected a container screen, got " + screen);
             }
@@ -869,7 +869,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
 
     private static void assertCursorEmpty(ClientGameTestContext context) {
         context.runOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (screen instanceof AbstractContainerScreen<?> containerScreen) {
                 ItemStack carried = containerScreen.getMenu().getCarried();
                 if (!carried.isEmpty()) {
@@ -887,7 +887,7 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
     private static void assertContainerLayout(ClientGameTestContext context, Object... triples) {
         Map<Integer, ExpectedStack> expected = toExpectedMap(triples);
         context.runOnClient(client -> {
-            Screen screen = client.gui.screen();
+            Screen screen = client.screen;
             if (!(screen instanceof ContainerScreen containerScreen)) {
                 throw new AssertionError("expected the chest screen, got " + screen);
             }

@@ -74,7 +74,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
                     4, Items.STONE, 5);
             assertHotbarMarker(context);
             input.pressKey(options -> options.keyInventory);
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- Default R,T chord: R sorts, T moves toward hovered side --
@@ -102,7 +102,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
                     7, Items.DIRT, 1);
             assertHotbarMarker(context);
             context.runOnClient(client -> client.player.closeContainer());
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
             // Let the new-world recipe/advancement toasts fade before taking
             // documentation screenshots of the settings screen.
@@ -115,7 +115,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
                         .map(container -> container.getEntrypoint())
                         .findFirst()
                         .orElseThrow(() -> new AssertionError("inventory-profiles-next-lite modmenu entrypoint was not registered"));
-                client.gui.setScreen(api.getModConfigScreenFactory().create(null));
+                client.setScreen(api.getModConfigScreenFactory().create(null));
             });
             context.waitForScreen(ModConfigScreen.class);
             context.waitTicks(3);
@@ -154,7 +154,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             System.out.println("InventorySort gametest rebound screenshot: " + reboundScreenshot.toAbsolutePath());
 
             clickButton(context, input, "inventorysort.config.done");
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(4);
 
             // ---- Rebound C sorts columns in the real inventory -----------
@@ -172,7 +172,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
                     11, Items.STONE, 5);
             assertHotbarMarker(context);
             input.pressKey(options -> options.keyInventory);
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- R,C opens settings in-game; edit a modifier key ----------
@@ -197,7 +197,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             assertEquals(InputConstants.KEY_G, HotkeySettings.modifierCode(ModifierBinding.MOVE_ALL),
                     "rebound modifier must survive a fresh reload from disk");
             clickButton(context, input, "inventorysort.config.done");
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(4);
 
             // ---- The rebound G modifier actually drives Move All ----------
@@ -225,7 +225,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             assertHotbarMarker(context);
             assertCursorEmpty(context);
             context.runOnClient(client -> client.player.closeContainer());
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
             // ---- Reset Defaults button restores IPN defaults on disk -------
@@ -254,15 +254,15 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
                         "reset should restore modifier " + binding.id());
             }
             clickButton(context, input, "inventorysort.config.done");
-            context.waitFor(client -> client.gui.screen() == null);
+            context.waitFor(client -> client.screen == null);
             context.waitTicks(4);
         } finally {
             HotkeySettings.resetDefaults();
             setSortMode(SortMode.DEFAULT);
             context.runOnClient(client -> HotkeyManager.resetState());
             context.runOnClient(client -> {
-                if (client.gui.screen() instanceof ModConfigScreen) {
-                    client.gui.setScreen(null);
+                if (client.screen instanceof ModConfigScreen) {
+                    client.setScreen(null);
                 }
             });
         }
@@ -329,8 +329,8 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
 
     private static void clickBindingRow(ClientGameTestContext context, TestInput input, int row) {
         double[] center = context.computeOnClient(client -> {
-            if (!(client.gui.screen() instanceof ModConfigScreen screen)) {
-                throw new AssertionError("expected ModConfigScreen, got " + client.gui.screen());
+            if (!(client.screen instanceof ModConfigScreen screen)) {
+                throw new AssertionError("expected ModConfigScreen, got " + client.screen);
             }
             List<Button> rows = new ArrayList<>();
             for (GuiEventListener child : screen.children()) {
@@ -352,8 +352,8 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
 
     private static void clickButton(ClientGameTestContext context, TestInput input, String translationKey) {
         double[] center = context.computeOnClient(client -> {
-            if (!(client.gui.screen() instanceof Screen screen)) {
-                throw new AssertionError("expected a screen, got " + client.gui.screen());
+            if (!(client.screen instanceof Screen screen)) {
+                throw new AssertionError("expected a screen, got " + client.screen);
             }
             String wanted = Component.translatable(translationKey).getString();
             for (GuiEventListener child : screen.children()) {
@@ -370,8 +370,8 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
 
     private static void moveToSlotCenter(ClientGameTestContext context, int menuSlot) {
         double[] center = context.computeOnClient(client -> {
-            if (!(client.gui.screen() instanceof AbstractContainerScreen<?> screen)) {
-                throw new AssertionError("expected container screen, got " + client.gui.screen());
+            if (!(client.screen instanceof AbstractContainerScreen<?> screen)) {
+                throw new AssertionError("expected container screen, got " + client.screen);
             }
             ContainerScreenAccessor geometry = (ContainerScreenAccessor) screen;
             Slot slot = screen.getMenu().slots.get(menuSlot);
@@ -385,8 +385,8 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
 
     private static void moveToMoveButton(ClientGameTestContext context, boolean toContainer) {
         double[] center = context.computeOnClient(client -> {
-            if (!(client.gui.screen() instanceof ContainerScreen screen)) {
-                throw new AssertionError("expected chest screen, got " + client.gui.screen());
+            if (!(client.screen instanceof ContainerScreen screen)) {
+                throw new AssertionError("expected chest screen, got " + client.screen);
             }
             ContainerScreenAccessor geometry = (ContainerScreenAccessor) screen;
             double y = toContainer
@@ -422,8 +422,8 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
     private static void assertContainerLayout(ClientGameTestContext context, Object... triples) {
         Map<Integer, ExpectedStack> expected = toExpectedMap(triples);
         context.runOnClient(client -> {
-            if (!(client.gui.screen() instanceof ContainerScreen screen)) {
-                throw new AssertionError("expected chest screen, got " + client.gui.screen());
+            if (!(client.screen instanceof ContainerScreen screen)) {
+                throw new AssertionError("expected chest screen, got " + client.screen);
             }
             AbstractContainerMenu menu = screen.getMenu();
             for (int slot = 0; slot < 27; slot++) {
@@ -462,7 +462,7 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
 
     private static void assertCursorEmpty(ClientGameTestContext context) {
         context.runOnClient(client -> {
-            if (client.gui.screen() instanceof AbstractContainerScreen<?> screen
+            if (client.screen instanceof AbstractContainerScreen<?> screen
                     && !screen.getMenu().getCarried().isEmpty()) {
                 throw new AssertionError("cursor still holds " + screen.getMenu().getCarried());
             }

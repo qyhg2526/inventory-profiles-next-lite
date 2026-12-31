@@ -266,7 +266,7 @@ public final class ModConfigScreen extends Screen {
         cancelCapture();
         HotkeySettings.ensureLoaded();
         if (minecraft != null) {
-            minecraft.gui.setScreen(parent);
+            minecraft.setScreen(parent);
         }
     }
 }

@@ -25,7 +25,7 @@ public abstract class MouseHandlerMixin {
                                        double verticalAmount,
                                        CallbackInfo callbackInfo) {
         Minecraft client = Minecraft.getInstance();
-        Screen screen = client.gui.screen();
+        Screen screen = client.screen;
         if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) {
             return;
         }

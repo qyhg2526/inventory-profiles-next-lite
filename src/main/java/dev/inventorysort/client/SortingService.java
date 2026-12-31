@@ -42,7 +42,7 @@ public final class SortingService {
         if (client.player == null || client.gameMode == null) {
             return skip("no local player or game mode");
         }
-        if (client.gui.screen() != screen) {
+        if (client.screen != screen) {
             return skip("the container screen is no longer current");
         }
         Player player = client.player;
@@ -153,7 +153,7 @@ public final class SortingService {
         }
 
         for (SortClick click : plan.clicks()) {
-            if (client.gui.screen() != screen || (!creative && player.containerMenu != menu)) {
+            if (client.screen != screen || (!creative && player.containerMenu != menu)) {
                 return false;
             }
             Slot slot = target.slots.get(click.slot());

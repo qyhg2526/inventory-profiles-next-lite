@@ -47,7 +47,7 @@ final class TransferService {
      * the Move buttons.
      */
     static boolean moveHotkey(Minecraft client, AbstractContainerScreen<?> screen) {
-        if (client.player == null || client.gameMode == null || client.gui.screen() != screen) {
+        if (client.player == null || client.gameMode == null || client.screen != screen) {
             return false;
         }
         AbstractContainerMenu menu = screen.getMenu();
@@ -76,7 +76,7 @@ final class TransferService {
         if (client.player == null || client.gameMode == null) {
             return false;
         }
-        if (client.gui.screen() != screen || screen instanceof CreativeModeInventoryScreen) {
+        if (client.screen != screen || screen instanceof CreativeModeInventoryScreen) {
             return false;
         }
         Player player = client.player;
@@ -145,7 +145,7 @@ final class TransferService {
 
         boolean movedAny = false;
         for (Slot source : new ArrayList<>(sourceSlots)) {
-            if (client.gui.screen() != screen || player.containerMenu != menu) {
+            if (client.screen != screen || player.containerMenu != menu) {
                 break;
             }
             ItemStack stack = source.getItem();
@@ -297,7 +297,7 @@ final class TransferService {
                                   double verticalAmount) {
         if (verticalAmount == 0.0 || HotkeyManager.isModifierHeld(ModifierBinding.SCROLL_DISABLE)
                 || client.player == null || client.gameMode == null
-                || client.gui.screen() != screen || screen instanceof CreativeModeInventoryScreen) {
+                || client.screen != screen || screen instanceof CreativeModeInventoryScreen) {
             return false;
         }
         Player player = client.player;
