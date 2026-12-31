@@ -13,7 +13,7 @@
   },
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "26.1.1",
+    "minecraft": "26.1",
     "inventory-profiles-next-lite": "*",
     "fabric-client-gametest-api-v1": "*"
   }
