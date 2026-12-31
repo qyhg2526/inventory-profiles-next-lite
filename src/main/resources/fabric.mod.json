@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "inventory-profiles-next-lite",
+  "version": "${version}",
+  "name": "IPN Lite",
+  "description": "一键整理精简版 — an unofficial lightweight Inventory Profiles Next style client mod: sorting, Move Matching, refill modifiers, mouse gestures and configurable hotkeys.",
+  "authors": [
+    "IPN Lite contributors"
+  ],
+  "contact": {},
+  "license": "AGPL-3.0-or-later",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.inventorysort.InventorySortMod"
+    ],
+    "modmenu": [
+      "dev.inventorysort.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "inventorysort.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4.1",
+    "java": ">=25"
+  },
+  "recommends": {
+    "modmenu": ">=22.0.0-rc.3"
+  }
+}

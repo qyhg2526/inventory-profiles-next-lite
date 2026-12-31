@@ -1,0 +1,45 @@
+IPN Lite (inventory-profiles-next-lite)
+一键整理精简版
+Copyright (c) 2026 IPN Lite contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This project is an unofficial, independent lightweight implementation and is not
+affiliated with or endorsed by the Inventory Profiles Next authors.
+
+Upstream project:
+  Inventory Profiles Next (IPN)
+  https://codeberg.org/Inventory-Profiles-Next-Mod/IPN
+  Copyright (c) 2019-2020 jsnimda, 2021-2024 Plamen K. Kosseff, Mirinimi and
+  contributors.
+  License: GNU Affero General Public License, version 3 or later.
+
+Third-party assets included verbatim
+------------------------------------
+File in this project:
+  src/main/resources/assets/inventory-profiles-next-lite/textures/gui/gui_buttons.png
+
+Source in IPN 26.4:
+  assets/inventoryprofilesnext/textures/gui/gui_buttons.png
+  Extracted without modification from the IPN Fabric 26.4 release 2.3.9
+  (InventoryProfilesNext-fabric-26.4-2.3.9.jar).
+  SHA-256: 0fa6974f5addd999a4dfbd55016c111114ecf2a960dab5eb21c343bbe4b40e67
+
+The atlas is 256x256 pixels. This project displays only the 10x10 button
+sprites and their blue hover cells at IPN's own atlas coordinates: Sort at
+(10,0), Columns at (20,0), Rows at (30,0), Move-to-Container at (50,0),
+Move-to-Player at (60,0), with the hover variant 10 pixels lower. The atlas
+is distributed under the same AGPL-3.0-or-later terms as the rest of IPN and
+is accompanied here by this attribution. No IPN JAR, classes, source files
+or other binaries are bundled.
+
+Behaviour references
+--------------------
+The row/column band grouping (GridGrouper), sorting-button layout and atlas
+usage, Move Matching/Move All/Include Hotbar/Focus/Refill defaults, and the
+mouse-wheel and Shift-drag transfer interactions were implemented by studying
+IPN's source and defaults. The Java implementation in this repository is
+maintained independently and uses only the Minecraft/Fabric APIs it needs.

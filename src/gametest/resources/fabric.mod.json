@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "inventorysort-gametest",
+  "version": "1.0.0",
+  "name": "IPN Lite Client GameTest",
+  "description": "Drives the real 26.4.1 client through keyboard, mouse and server-synchronised inventory fixtures.",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.inventorysort.gametest.InventorySortClientGameTest",
+      "dev.inventorysort.gametest.HotkeyAndConfigClientGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4.1",
+    "inventory-profiles-next-lite": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}
