@@ -77,6 +77,71 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             context.waitFor(client -> client.screen == null);
             context.waitTicks(3);
 
+            // ---- R sorts the GUI side under the mouse on a storage screen --
+            installFixture(context, singleplayer);
+            openTestChest(singleplayer);
+            context.waitForScreen(ContainerScreen.class);
+            context.waitTicks(6);
+            installChestItems(context, singleplayer,
+                    0, Items.STONE, 64,
+                    1, Items.DIRT, 1,
+                    2, Items.STONE, 5);
+
+            // Mouse over a chest storage slot: R sorts the chest; player untouched.
+            moveToSlotCenter(context, 0);
+            input.pressKey(InputConstants.KEY_R);
+            context.waitTicks(12);
+            assertContainerLayout(context,
+                    0, Items.DIRT, 1,
+                    1, Items.STONE, 64,
+                    2, Items.STONE, 5);
+            assertMainLayout(context,
+                    0, Items.DIAMOND, 10,
+                    1, Items.STONE, 5,
+                    2, Items.DIAMOND, 30,
+                    4, Items.DIRT, 64,
+                    5, Items.STONE, 64,
+                    7, Items.DIRT, 1);
+            assertHotbarMarker(context);
+
+            // Mouse over the player main inventory: R sorts the player's 27
+            // main slots only; the already-sorted chest stays untouched.
+            moveToSlotCenter(context, 27);
+            input.pressKey(InputConstants.KEY_R);
+            context.waitTicks(12);
+            assertMainLayout(context,
+                    0, Items.DIAMOND, 40,
+                    1, Items.DIRT, 64,
+                    2, Items.DIRT, 1,
+                    3, Items.STONE, 64,
+                    4, Items.STONE, 5);
+            assertContainerLayout(context,
+                    0, Items.DIRT, 1,
+                    1, Items.STONE, 64,
+                    2, Items.STONE, 5);
+            assertHotbarMarker(context);
+
+            // Even over the red-box button row itself (no slot there), R uses
+            // the player-side inventory target.
+            installFixture(context, singleplayer);
+            moveToPlayerSideSortButton(context, 0);
+            input.pressKey(InputConstants.KEY_R);
+            context.waitTicks(12);
+            assertMainLayout(context,
+                    0, Items.DIAMOND, 40,
+                    1, Items.DIRT, 64,
+                    2, Items.DIRT, 1,
+                    3, Items.STONE, 64,
+                    4, Items.STONE, 5);
+            assertContainerLayout(context,
+                    0, Items.DIRT, 1,
+                    1, Items.STONE, 64,
+                    2, Items.STONE, 5);
+            assertHotbarMarker(context);
+            context.runOnClient(client -> client.player.closeContainer());
+            context.waitFor(client -> client.screen == null);
+            context.waitTicks(3);
+
             // ---- Default R,T chord: R sorts, T moves toward hovered side --
             installFixture(context, singleplayer);
             openTestChest(singleplayer);
@@ -395,6 +460,22 @@ public final class HotkeyAndConfigClientGameTest implements FabricClientGameTest
             return new double[]{
                     geometry.inventorysort$getLeftPos() + geometry.inventorysort$getImageWidth() - 7 - 5,
                     y
+            };
+        });
+        moveCursorToScreenPoint(context, center[0], center[1]);
+    }
+
+    private static void moveToPlayerSideSortButton(ClientGameTestContext context, int index) {
+        double[] center = context.computeOnClient(client -> {
+            if (!(client.screen instanceof ContainerScreen screen)) {
+                throw new AssertionError("expected chest screen, got " + client.screen);
+            }
+            ContainerScreenAccessor geometry = (ContainerScreenAccessor) screen;
+            return new double[]{
+                    geometry.inventorysort$getLeftPos() + geometry.inventorysort$getImageWidth()
+                            - 7 - 34 - 12 + 5 + 12 * index,
+                    geometry.inventorysort$getTopPos() + geometry.inventorysort$getImageHeight()
+                            - 85 - 5
             };
         });
         moveCursorToScreenPoint(context, center[0], center[1]);
