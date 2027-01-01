@@ -102,9 +102,9 @@ public final class HotkeyManager {
             return;
         }
         switch (hotkey) {
-            case SORT_INVENTORY -> SortingService.sort(client, containerScreen, SortStyle.REGULAR);
-            case SORT_IN_COLUMNS -> SortingService.sort(client, containerScreen, SortStyle.COLUMNS);
-            case SORT_IN_ROWS -> SortingService.sort(client, containerScreen, SortStyle.ROWS);
+            case SORT_INVENTORY -> SortingService.sortAtCursor(client, containerScreen, SortStyle.REGULAR);
+            case SORT_IN_COLUMNS -> SortingService.sortAtCursor(client, containerScreen, SortStyle.COLUMNS);
+            case SORT_IN_ROWS -> SortingService.sortAtCursor(client, containerScreen, SortStyle.ROWS);
             case MOVE_ITEMS -> TransferService.moveHotkey(client, containerScreen);
             default -> throw new IllegalStateException("Unexpected hotkey: " + hotkey);
         }
