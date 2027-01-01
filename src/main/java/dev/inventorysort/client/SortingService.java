@@ -39,6 +39,19 @@ public final class SortingService {
     public static boolean sort(Minecraft client,
                                AbstractContainerScreen<?> screen,
                                SortStyle style) {
+        return sort(client, screen, style, false);
+    }
+
+    /**
+     * Sorts one explicit side of the screen. playerSide=true always targets
+     * the player's 27 main-inventory slots (even while a storage container is
+     * open); playerSide=false sorts the storage area when one is present and
+     * falls back to the player inventory otherwise.
+     */
+    public static boolean sort(Minecraft client,
+                               AbstractContainerScreen<?> screen,
+                               SortStyle style,
+                               boolean playerSide) {
         if (client.player == null || client.gameMode == null) {
             return skip("no local player or game mode");
         }
@@ -69,7 +82,7 @@ public final class SortingService {
             return skip("the cursor is still holding a stack");
         }
 
-        SortTarget target = resolveTarget(player, menu);
+        SortTarget target = resolveTarget(player, menu, playerSide);
         if (target == null) {
             return skip("no sortable player inventory or rectangular storage area was found");
         }
@@ -160,9 +173,26 @@ public final class SortingService {
             client.gameMode.handleContainerInput(
                     menu.containerId, slot.index, click.button(), ContainerInput.PICKUP, player);
         }
-        LOGGER.info("Sort applied: style={} screen={} slots={} clicks={}",
-                style, screen.getClass().getSimpleName(), target.slots.size(), plan.clicks().size());
+        LOGGER.info("Sort applied: style={} side={} screen={} slots={} clicks={}",
+                style, playerSide ? "player" : "container-or-player", screen.getClass().getSimpleName(),
+                target.slots.size(), plan.clicks().size());
         return true;
+    }
+
+    /**
+     * IPN's SORT_AT_CURSOR behaviour: sorting follows the GUI side under the
+     * mouse. The player side is everything from the player-side button row
+     * down through the main inventory/hotbar; the storage area above belongs
+     * to the container. Outside the GUI the historical container preference
+     * is kept.
+     */
+    public static boolean sortAtCursor(Minecraft client,
+                                       AbstractContainerScreen<?> screen,
+                                       SortStyle style) {
+        double mouseX = client.mouseHandler.getScaledXPos(client.getWindow());
+        double mouseY = client.mouseHandler.getScaledYPos(client.getWindow());
+        boolean playerSide = SortButtons.isPlayerSideArea(screen, mouseX, mouseY);
+        return sort(client, screen, style, playerSide);
     }
 
     /** Whether this screen has a detected rectangular storage area to sort. */
@@ -175,11 +205,14 @@ public final class SortingService {
         return false;
     }
 
-    private static SortTarget resolveTarget(Player player, AbstractContainerMenu menu) {
-        // There is one set of buttons per screen (IPN's default
-        // SHOW_BUTTONS_BOTH_SIDES=false): it sorts the open storage area.
-        // The player's 27-slot main inventory is the target in the ordinary
-        // player-inventory screen, where no sortable container is present.
+    private static SortTarget resolveTarget(Player player, AbstractContainerMenu menu, boolean playerSide) {
+        // On storage screens the player-side button group always sorts the
+        // player's 27 main slots, while the container-side group sorts the
+        // storage area. Screens without a detected storage target only have
+        // the player-side buttons/actions.
+        if (playerSide) {
+            return SortTarget.player(player, menu);
+        }
         SortTarget container = SortTarget.container(player, menu);
         if (container != null) {
             return container;
