@@ -179,6 +179,32 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
             Path chestButtonsScreenshot = context.takeScreenshot("inventory-sort-chest-buttons");
             System.out.println("InventorySort gametest chest buttons screenshot: "
                     + chestButtonsScreenshot.toAbsolutePath());
+
+            // ---- Player-side sort group inside a storage screen (red box) --
+            // IPN's SHOW_BUTTONS_BOTH_SIDES layout: the lower row's three
+            // player-side buttons sort only the player's 27 main slots and
+            // leave the chest untouched.
+            moveToPlayerSideSortButton(context, REGULAR_BUTTON);
+            input.pressMouse(1);
+            context.waitTicks(10);
+            assertMainLayout(context,
+                    0, Items.DIAMOND, 40,
+                    1, Items.DIRT, 64,
+                    2, Items.DIRT, 1,
+                    3, Items.STONE, 64,
+                    4, Items.STONE, 5);
+            assertContainerLayout(context,
+                    0, Items.DIAMOND, 10,
+                    1, Items.STONE, 5,
+                    2, Items.DIAMOND, 30,
+                    4, Items.DIRT, 64,
+                    5, Items.STONE, 64,
+                    7, Items.DIRT, 1);
+            assertHotbarMarker(context);
+            assertCursorEmpty(context);
+            // Restore the player-side fixture; the container is already unsorted.
+            installFixture(context, singleplayer);
+
             moveToContainerButton(context, REGULAR_BUTTON);
             context.waitTicks(2);
             Path chestScreenshot = context.takeScreenshot("inventory-sort-chest-tooltip");
@@ -609,6 +635,28 @@ public final class InventorySortClientGameTest implements FabricClientGameTest {
                     geometry.inventorysort$getLeftPos() + geometry.inventorysort$getImageWidth()
                             - 7 - 34 - 12 + 5 + 12 * index,
                     geometry.inventorysort$getTopPos() + 5 + 5
+            };
+        });
+        moveCursorToScreenPoint(context, center[0], center[1]);
+    }
+
+    /**
+     * The player-side sort group on a storage screen's lower (label) row.
+     * x is the same as the container-side group; y is the button row directly
+     * above the player's main inventory (the red box in the feedback image).
+     */
+    private static void moveToPlayerSideSortButton(ClientGameTestContext context, int index) {
+        double[] center = context.computeOnClient(client -> {
+            Screen screen = client.gui.screen();
+            if (!(screen instanceof ContainerScreen containerScreen)) {
+                throw new AssertionError("expected a ContainerScreen, got " + screen);
+            }
+            ContainerScreenAccessor geometry = (ContainerScreenAccessor) containerScreen;
+            return new double[]{
+                    geometry.inventorysort$getLeftPos() + geometry.inventorysort$getImageWidth()
+                            - 7 - 34 - 12 + 5 + 12 * index,
+                    geometry.inventorysort$getTopPos() + geometry.inventorysort$getImageHeight()
+                            - 85 - 5
             };
         });
         moveCursorToScreenPoint(context, center[0], center[1]);
